@@ -1,16 +1,12 @@
 # Teardown promo
 
-for some dumb reason Teardown uses plain http for featured mods stuff
-
-so yeah... you can just hijack it
-
-[see it in action](https://social.floof.fans/@kasefuchs/statuses/01KMXHYNQ9T646PQV5XD9DD616)
+Teardown loads its featured mods over plain HTTP, which makes the feed easy to redirect to a local server.
 
 ### how it works
 
-1. the game asks `http://promo.teardowngame.com/promo.php?version=x.x.x` what to download
-2. server replies with a raw link to an archive: `http://promo.teardowngame.com/YY-MM-DD.zip`
-3. then game downloads and extracts it. all over plain http
+1. the game requests `http://promo.teardowngame.com/promo.php?version=x.x.x`
+2. the server replies with a link to an archive: `http://promo.teardowngame.com/YY-MM-DD.zip`
+3. the game downloads and extracts the archive, also over plain HTTP
 
 ### how to use
 
@@ -36,8 +32,7 @@ you'll need `go-task`, `zip`, and `python3`
 
 4. launch the game and check the featured mods page
 
-## notes
+### notes
 
-- works because of plain http lol
-- breaks the moment they switch to https
-- dumb poc but funny
+- the whole flow relies on the endpoint being served over plain HTTP
+- stops working as soon as the feed moves to HTTPS
