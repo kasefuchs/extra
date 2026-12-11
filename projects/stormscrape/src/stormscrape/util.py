@@ -14,6 +14,12 @@ def jhash(b: int) -> int:
     return k
 
 
+def challenge_hash(value: str) -> int:
+    code = value.split(",", 1)[0]
+
+    return jhash(int(code))
+
+
 def fixed_encode_uri_component(value: str) -> str:
     encoded = quote(value, safe="-_.~")
     return re.sub(r"%[0-9A-F]{2}", lambda m: m.group(0).lower(), encoded)
