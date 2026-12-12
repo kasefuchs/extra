@@ -17,3 +17,6 @@ uv.lock
 # Helm
 **/charts/*/charts/
 **/charts/*/Chart.lock
+
+# Temp
+*.tmp
