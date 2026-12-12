@@ -1,5 +1,5 @@
 __version__ = "0.0.0"
 
-from .middleware import challenge_middleware
+from .middleware import ChallengeMiddleware
 
-__all__ = ("challenge_middleware",)
+__all__ = ("ChallengeMiddleware",)
